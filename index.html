@@ -198,6 +198,8 @@ body.menu-open .burger span:nth-child(3){top:20px;transform:rotate(-45deg)}
 .masonry figure{margin:0 0 18px;break-inside:avoid;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:pointer}
 .masonry img{width:100%;height:auto;transition:transform .7s var(--ease);filter:saturate(1.02)}
 .masonry figure:hover img{transform:scale(1.06)}
+.masonry video{width:100%;height:auto;display:block;transition:transform .7s var(--ease)}
+.masonry figure:hover video{transform:scale(1.06)}
 .masonry figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(9,9,11,.92));transform:translateY(8px);opacity:0;transition:.35s var(--ease)}
 .masonry figure:hover figcaption{transform:none;opacity:1}
 .masonry figcaption b{display:block;font-family:"Unbounded";font-weight:600;font-size:15px;color:#fff}
@@ -853,13 +855,18 @@ const WORKS=[
   {src:'assets/img/evelina-cinema-04.webp', cat:'cinema',  uk:'Тривожне світло',        en:'Red Alert'},
   {src:'assets/img/evelina-ugc-04.webp',    cat:'ugc',     uk:'Евеліна · б’юті-кадр',   en:'Evelina · beauty shot'},
   {src:'assets/img/evelina-ugc-06.webp',    cat:'ugc',     uk:'Евеліна · анбоксинг',    en:'Evelina · unboxing'},
-  {src:'assets/img/evelina-ugc-03.webp',    cat:'ugc',     uk:'Евеліна · тех-огляд',    en:'Evelina · tech review'}
+  {src:'assets/img/evelina-ugc-03.webp',    cat:'ugc',     uk:'Евеліна · тех-огляд',    en:'Evelina · tech review'},
+  {vid:'assets/video/cartoon-02.mp4',       cat:'concept', uk:'Мультфільм на замовлення', en:'Custom cartoon'}
 ];
 (function(){
   const CAT={cinema:'c_cinema',portrait:'c_portrait',concept:'c_concept',ugc:'c_ugc'};
   const m=document.getElementById('masonry'); if(!m) return;
   const esc=s=>String(s).replace(/"/g,'&quot;');
-  m.innerHTML=WORKS.map(w=>`<figure data-cat="${w.cat}"><img loading="lazy" src="${esc(w.src)}" alt=""><figcaption><span data-k="${CAT[w.cat]||'c_ugc'}"></span><b class="wt"></b></figcaption></figure>`).join('');
+  m.innerHTML=WORKS.map(w=>{
+    const cap=`<figcaption><span data-k="${CAT[w.cat]||'c_ugc'}"></span><b class="wt"></b></figcaption>`;
+    const media=w.vid?`<video class="tile-auto" autoplay muted loop playsinline preload="metadata" src="${esc(w.vid)}"></video>`:`<img loading="lazy" src="${esc(w.src)}" alt="">`;
+    return `<figure data-cat="${w.cat}">${media}${cap}</figure>`;
+  }).join('');
   window.__worksRefresh=()=>{
     const figs=m.querySelectorAll('figure');
     WORKS.forEach((w,i)=>{ const b=figs[i]&&figs[i].querySelector('.wt'); if(b) b.textContent=w[curLang]||w.uk||''; });
@@ -872,7 +879,7 @@ const WORKS=[
    впиши шлях (напр. 'assets/img/case-pair.webp').                          */
 const CASES=[
   {key:'pair', ic:'🎬', img:'', vid:'assets/img/case-pair.mp4', uk:{tab:'Пара',       h:'Фільм про ваше знайомство', story:'Кінострічка про вашу історію — від першого побачення до весілля. Емоційний ролик, який передивляються роками.'}, en:{tab:'Couple',    h:'A film about how you met', story:'A cinematic story of your relationship — from the first date to the wedding. An emotional reel you rewatch for years.'}},
-  {key:'gift', ic:'🎁', img:'', uk:{tab:'Подарунок',  h:'Мультфільм у подарунок',    story:'Персональна анімація на день народження, річницю чи для дитини. Головний герой — та людина, якій даруєте.'}, en:{tab:'Gift',      h:'A cartoon as a gift',      story:'A personalised animation for a birthday, anniversary or a child. The hero is the very person you are gifting it to.'}},
+  {key:'gift', ic:'🎁', img:'', vid:'assets/video/cartoon-01.mp4', uk:{tab:'Подарунок',  h:'Мультфільм у подарунок',    story:'Персональна анімація на день народження, річницю чи для дитини. Головний герой — та людина, якій даруєте.'}, en:{tab:'Gift',      h:'A cartoon as a gift',      story:'A personalised animation for a birthday, anniversary or a child. The hero is the very person you are gifting it to.'}},
   {key:'dev',  ic:'🏗', img:'', uk:{tab:'Забудовник', h:'Відео для забудовника',     story:'Презентація ЖК чи обʼєкта, динаміка будівництва й кінопроліт майбутнього двору — без дрона і знімальної групи.'}, en:{tab:'Developer', h:'Video for developers',     story:'A presentation of your project, construction progress and a cinematic fly-through of the future yard — with no drone or film crew.'}},
   {key:'realtor', ic:'🏠', img:'', uk:{tab:'Ріелтор', h:'Відео для ріелторів',       story:'Продаючі Reels і тур обʼєктом, що виділяють ваше оголошення серед сотень однакових.'}, en:{tab:'Realtor',   h:'Video for realtors',       story:'Selling Reels and a walkthrough that make your listing stand out among hundreds of identical ones.'}},
   {key:'biz',  ic:'🛍', img:'', uk:{tab:'Бізнес',     h:'UGC-реклама та промо',      story:'Евеліна або власний аватар показує ваш товар чи послугу у форматі живого контенту для соцмереж.'}, en:{tab:'Business',  h:'UGC ads & promo',          story:'Evelina or your own avatar shows your product or service as authentic social-media content.'}}
