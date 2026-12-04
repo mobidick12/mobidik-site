@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOBIDIK Production — AI Creative Studio</title>
+<meta name="description" content="MOBIDIK Production — AI-креативна студія з Києва. Кінематографічні фотосесії, відео, віртуальні аватари та реклама під ключ.">
+
+<!-- Icons -->
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="theme-color" content="#09090b">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOBIDIK Production">
+<meta property="og:title" content="MOBIDIK Production — AI Creative Studio">
+<meta property="og:description" content="Кінематографічні фотосесії, відео, віртуальні аватари та реклама під ключ. Від ідеї до готового кадру.">
+<meta property="og:image" content="assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MOBIDIK Production — AI Creative Studio">
+<meta name="twitter:description" content="Кінематографічні фотосесії, відео, віртуальні аватари та реклама під ключ.">
+<meta name="twitter:image" content="assets/img/og-cover.jpg">
+<!-- На старті (після публікації на домені) заміни відносні шляхи og:image / twitter:image на абсолютні https://твій-домен/... для гарантованих прев'ю лінка -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;--bg-2:#0e0e12;--panel:#141419;--panel-2:#1b1b22;
+  --line:rgba(255,255,255,.08);
+  --red:#e4121e;--red-2:#ff2d3a;--red-deep:#7d0a12;
+  --silver:#d7dbe2;--text:#edecef;--muted:#9a9aa6;
+  --radius:16px;--maxw:1240px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.display{font-family:"Unbounded",sans-serif;line-height:1.02;letter-spacing:-.01em;margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section{position:relative}
+
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(60vw 60vw at 85% -10%,rgba(228,18,30,.18),transparent 60%),radial-gradient(50vw 50vw at -10% 40%,rgba(228,18,30,.10),transparent 60%),radial-gradient(60vw 60vw at 50% 120%,rgba(228,18,30,.12),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--red-2));z-index:100;box-shadow:0 0 12px rgba(228,18,30,.7)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(9,9,11,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Unbounded";font-weight:800;font-size:18px}
+.brand img{height:44px;width:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 10px rgba(120,160,200,.25))}
+.brand span b{color:#fff}
+.brand span small{display:block;font-family:"Manrope";font-weight:600;font-size:10px;letter-spacing:.42em;color:var(--muted);margin-top:2px}
+.menu{display:flex;align-items:center;gap:34px}
+.menu a{font-size:14px;font-weight:600;color:var(--muted);transition:color .2s;position:relative}
+.menu a:hover{color:#fff}
+.menu a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:width .25s var(--ease)}
+.menu a:hover::after{width:100%}
+.header-right{display:flex;align-items:center;gap:18px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font-family:"Manrope";font-weight:700;font-size:12px;padding:7px 12px;cursor:pointer;transition:.2s}
+.lang button.active{background:var(--red);color:#fff}
+.burger{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px;position:relative}
+.burger span{position:absolute;left:8px;right:8px;height:2px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
+body.menu-open .burger span:nth-child(1){top:20px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){top:20px;transform:rotate(-45deg)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:"Manrope";font-weight:700;font-size:14px;padding:13px 24px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:.25s var(--ease);white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -8px rgba(228,18,30,.6)}
+.btn-red:hover{background:var(--red-2);transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(228,18,30,.7)}
+.btn-ghost{background:transparent;color:#fff;border-color:var(--line)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+.btn-round{width:54px;height:54px;padding:0;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;color:#fff;transition:.3s var(--ease);flex:none}
+.btn-round:hover{background:var(--red);border-color:var(--red);transform:rotate(-12deg) scale(1.05);box-shadow:0 10px 30px -8px rgba(228,18,30,.7)}
+.btn-round svg{width:22px;height:22px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:grid;align-items:center;padding:96px 0 60px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.92;transform:scale(1.08);will-change:transform;pointer-events:none}
+.hero-bg-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(8,8,11,.95) 0%,rgba(8,8,11,.72) 38%,rgba(8,8,11,.34) 70%,rgba(8,8,11,.55) 100%),radial-gradient(90% 120% at 50% 118%,rgba(228,18,30,.14),transparent 60%);pointer-events:none}
+.hero .hero-grid{position:relative;z-index:1;grid-template-columns:1fr}
+.hero .hero-text{max-width:760px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--red-2)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--red)}
+.hero h1{font-weight:900;font-size:clamp(40px,6vw,74px);margin:24px 0 0}
+.hero h1 .accent{color:transparent;-webkit-text-stroke:1.4px var(--silver)}
+.hero p.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:30em;margin:24px 0 32px}
+.hero-logo{height:52px;width:auto;mix-blend-mode:screen;margin-bottom:20px;filter:drop-shadow(0 0 12px rgba(120,160,200,.3))}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#d2d5db}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.text-link{font-weight:700;font-size:14px;color:#fff;display:inline-flex;align-items:center;gap:8px;position:relative}
+.text-link::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--red);transition:width .25s var(--ease)}
+.text-link:hover::after{width:100%}
+.sliderbar{display:flex;align-items:center;gap:16px;margin-top:46px;max-width:380px}
+.sliderbar .n{font-family:"Unbounded";font-weight:700;font-size:13px;color:var(--muted)}
+.sliderbar .n.cur{color:#fff;font-size:16px}
+.sliderbar .line{flex:1;height:2px;background:rgba(255,255,255,.14);position:relative;border-radius:2px}
+.sliderbar .line i{position:absolute;left:0;top:0;height:100%;width:33.33%;background:var(--red);border-radius:2px;transition:left .6s var(--ease)}
+.sliderbar .lbl{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;font-family:"Unbounded";font-weight:700;font-size:13px;color:#fff;letter-spacing:.02em}
+
+.hero-art{position:relative;min-height:600px;display:grid;place-items:center}
+.hero-ring{position:absolute;z-index:0;width:min(106%,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 44% 40%,rgba(228,18,30,.95),rgba(125,10,18,.5) 56%,transparent 73%);filter:blur(1px);animation:pulse 7s var(--ease) infinite}
+.hero-ring::after{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.04);opacity:1}}
+.hero-whale{position:absolute;z-index:0;left:50%;top:48%;transform:translate(-50%,-50%);width:128%;max-width:none;mix-blend-mode:screen;opacity:.13;pointer-events:none;filter:drop-shadow(0 0 40px rgba(120,170,220,.2))}
+.circle{position:relative;z-index:2;width:min(96%,470px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 44px 90px -28px #000,0 0 0 8px rgba(228,18,30,.06);animation:float 8s ease-in-out infinite;cursor:pointer}
+@keyframes float{50%{transform:translateY(-14px)}}
+.circle .sld{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
+.circle .sld.on{opacity:1}
+.circle .sld img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 7s linear;filter:saturate(1.05) contrast(1.06)}
+.circle .sld.on img{transform:scale(1)}
+.circle::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(170deg,transparent 55%,rgba(125,10,18,.4));pointer-events:none;z-index:4}
+#eye{cursor:default}
+.eye-svg,.eye-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eye-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);will-change:transform}
+.circle-cap{position:absolute;z-index:3;right:5%;top:7%;background:rgba(9,9,11,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:7px 15px}
+.circle-cap span{font-size:10.5px;color:var(--red-2);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.doodle{position:absolute;z-index:1;color:#c7a46a;opacity:.5;pointer-events:none}
+.doodle.l{left:-3%;bottom:1%;width:128px}
+.doodle.r{right:-1%;bottom:15%;width:86px}
+
+/* MARQUEE */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:var(--bg-2)}
+.marquee .track{display:inline-flex;white-space:nowrap;gap:34px;will-change:transform;animation:scroll 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee .track span{font-family:"Unbounded";font-weight:800;font-size:clamp(18px,2.4vw,30px);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);letter-spacing:.03em}
+.marquee .track .sep{-webkit-text-stroke:0;color:var(--red)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* SECTION HEAD */
+.sec-head{max-width:720px;margin-bottom:54px}
+.sec-head .eyebrow{margin-bottom:18px}
+.sec-head h2{font-weight:800;font-size:clamp(30px,4.4vw,52px)}
+.sec-head h2 .dot{color:var(--red)}
+.sec-head p{color:var(--muted);margin-top:16px}
+.pad{padding:100px 0}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .6s var(--ease),transform .9s var(--ease)}
+.about-img:hover img{filter:grayscale(0) contrast(1.05);transform:scale(1.04)}
+.about-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,9,11,.85))}
+.about-img .frame{position:absolute;inset:14px;border:1px solid rgba(255,255,255,.25);border-radius:10px;pointer-events:none}
+.about-body h2{font-weight:800;font-size:clamp(28px,3.6vw,44px);margin-bottom:22px}
+.about-body h2 em{font-style:normal;color:var(--red-2)}
+.about-body p{color:#c7c7cf;margin:0 0 18px}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.chip b{font-family:"Unbounded";font-weight:700;font-size:15px;color:#fff}
+.chip span{font-size:12px;color:var(--muted)}
+
+/* AVATAR */
+.avatar{background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.avatar-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.avatar-media{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.phone{position:relative;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(228,18,30,.12);aspect-ratio:9/16;background:#000}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.phone .live{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.14em;background:rgba(9,9,11,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:#fff}
+.phone .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.looks figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;position:relative}
+.looks img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.looks figure:hover img{transform:scale(1.08)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red-2);border:1px solid rgba(228,18,30,.4);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.avatar-body h2{font-weight:800;font-size:clamp(26px,3.3vw,40px);margin-bottom:18px}
+.avatar-body p{color:#c7c7cf;margin:0 0 26px}
+.ul{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.ul li{display:flex;gap:12px;align-items:flex-start;color:#c7c7cf;font-size:15px}
+.ul li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--red-2),var(--red-deep));box-shadow:0 0 12px rgba(228,18,30,.5)}
+
+/* WORK */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);font-family:"Manrope";font-weight:600;font-size:13.5px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.filters button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.filters button.active{background:var(--red);border-color:var(--red);color:#fff}
+.masonry{columns:3;column-gap:18px}
+.masonry figure{margin:0 0 18px;break-inside:avoid;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.masonry img{width:100%;height:auto;transition:transform .7s var(--ease);filter:saturate(1.02)}
+.masonry figure:hover img{transform:scale(1.06)}
+.masonry figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(9,9,11,.92));transform:translateY(8px);opacity:0;transition:.35s var(--ease)}
+.masonry figure:hover figcaption{transform:none;opacity:1}
+.masonry figcaption b{display:block;font-family:"Unbounded";font-weight:600;font-size:15px;color:#fff}
+.masonry figcaption span{font-size:12px;color:var(--red-2);letter-spacing:.04em;text-transform:uppercase}
+figure.hide{display:none}
+.sec-head.center{text-align:center;max-width:none}
+.sec-head.center p{margin-left:auto;margin-right:auto}
+/* showreel */
+.showreel .reel-frame{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#07070a center/cover no-repeat url("assets/img/whale-eye.webp");box-shadow:0 44px 100px -40px #000}
+.reel-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 95% at 50% 32%,transparent,rgba(5,5,8,.55));pointer-events:none}
+.reel-cta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;z-index:3;background:rgba(228,18,30,.92);color:#fff;border:none;font-family:"Manrope";font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+.reel-cta svg{width:16px;height:16px}
+.reel-frame.ready .reel-cta{opacity:1;pointer-events:auto}
+.reel-frame.playing .reel-cta{opacity:0}
+.reel-frame.playing:hover .reel-cta{opacity:1}
+.reel-soon{position:absolute;left:16px;top:14px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(9,9,11,.6);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.reel-frame.ready .reel-soon{display:none}
+/* video tiles in work grid */
+.has-vid .tile-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s var(--ease);z-index:1}
+.has-vid.playing .tile-vid{opacity:1}
+.vbadge{position:absolute;left:12px;top:12px;z-index:2;display:none;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(228,18,30,.9);padding:5px 10px;border-radius:999px;pointer-events:none}
+.has-vid.vok .vbadge{display:inline-flex}
+.vbadge::before{content:"\25B6";font-size:8px}
+.masonry figcaption{z-index:4}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{padding:30px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);transition:.3s var(--ease);position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.svc:hover{transform:translateY(-6px);border-color:rgba(228,18,30,.35);background:var(--panel-2)}
+.svc:hover::before{transform:scaleX(1)}
+.svc .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(228,18,30,.12);border:1px solid rgba(228,18,30,.3);margin-bottom:20px;color:var(--red-2);transition:.3s var(--ease)}
+.svc:hover .ic{background:var(--red);color:#fff}
+.svc .ic svg{width:24px;height:24px}
+.svc h3{font-family:"Unbounded";font-weight:600;font-size:19px;color:#fff;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:14.5px;margin:0}
+.svc .no{position:absolute;right:22px;top:24px;font-family:"Unbounded";font-weight:800;font-size:15px;color:rgba(255,255,255,.08)}
+
+/* GAME */
+.game-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#06080c;aspect-ratio:16/9;box-shadow:0 40px 80px -30px #000;max-width:960px;margin:0 auto}
+#gcanvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.hud{position:absolute;top:14px;left:18px;z-index:3;font-family:"Unbounded";font-weight:700;font-size:13px;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none;letter-spacing:.02em}
+.hud b{color:var(--red-2)}
+.gmute{position:absolute;top:12px;right:14px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(8,12,18,.6);color:#cfe0f2;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px);transition:.2s}
+.gmute:hover{border-color:var(--red-2);color:#fff}
+.gmute.off{color:#6b7682}
+.g-overlay{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(5,8,12,.62);backdrop-filter:blur(7px);text-align:center;padding:24px;cursor:pointer}
+.g-overlay.hide{display:none}
+.g-inner h3{font-family:"Unbounded";font-weight:800;font-size:clamp(22px,3vw,34px);color:#fff;margin:0 0 10px}
+.g-inner p{color:var(--muted);margin:0 auto 20px;max-width:26em}
+.g-inner .fin{color:var(--red-2);font-size:1.25em;font-weight:800}
+@media(max-width:680px){.game-card{aspect-ratio:3/4}}
+
+/* CONTACT */
+.contact{text-align:center;padding-bottom:0}
+.contact-card{max-width:860px;margin:0 auto;padding:60px 40px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(80% 120% at 50% -20%,rgba(228,18,30,.18),transparent 60%),var(--panel);position:relative;overflow:hidden}
+.contact-card .whale2{position:absolute;left:50%;top:-58%;transform:translateX(-50%);width:62%;mix-blend-mode:screen;opacity:.13;pointer-events:none}
+.contact h2{font-weight:800;font-size:clamp(28px,4.2vw,50px);position:relative}
+.contact p{color:var(--muted);max-width:30em;margin:18px auto 34px;position:relative}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.soon{position:relative}
+.soon a{pointer-events:none;opacity:.6}
+.soon::after{content:attr(data-soon);position:absolute;top:-10px;right:-6px;font-size:9px;font-weight:800;letter-spacing:.1em;background:var(--red);color:#fff;padding:3px 7px;border-radius:999px}
+.contact-meta{margin-top:30px;font-size:13px;color:var(--muted);position:relative}
+/* gaze image at very bottom */
+.gaze{position:relative;margin-top:70px;height:min(78vh,620px);overflow:hidden}
+.gaze img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transform:scale(1.06);animation:gazezoom 18s ease-in-out infinite alternate}
+@keyframes gazezoom{to{transform:scale(1.14)}}
+.gaze::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg) 0%,transparent 13%,transparent 78%,rgba(9,9,11,.85))}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:40px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.foot .brand img{height:34px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.a1{transition-delay:.05s}.a2{transition-delay:.14s}.a3{transition-delay:.23s}.a4{transition-delay:.32s}.a5{transition-delay:.41s}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none!important}.hero-circle,.gaze img,.marquee .track,.phone .live::before{animation:none!important}}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  .hero-grid,.about-grid,.avatar-grid{grid-template-columns:1fr;gap:40px}
+  .hero-art{order:-1;min-height:auto}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .masonry{columns:2}
+}
+@media(max-width:680px){
+  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:rgba(9,9,11,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 24px 24px;transform:translateY(-120%);transition:transform .35s var(--ease);align-items:flex-start}
+  body.menu-open .menu{transform:none}
+  .menu a{padding:14px 0;width:100%;border-bottom:1px solid var(--line);font-size:16px}
+  .burger{display:block}
+  .pad{padding:72px 0}
+  .masonry{columns:1}
+  .hero-foot{gap:18px}
+  .svc-grid{grid-template-columns:1fr}
+  .avatar-media{grid-template-columns:1fr}
+  .contact-card{padding:40px 22px;border-radius:22px}
+  .hero{min-height:88vh;padding:88px 0 52px}
+  .hero .hero-text{max-width:none}
+  .looks{gap:10px}
+  .foot{justify-content:center;text-align:center}
+}
+
+/* SUPPORT */
+.support{background:linear-gradient(180deg,var(--bg),var(--bg-2));border-top:1px solid var(--line)}
+.sup-wrap{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:start}
+.sup-methods{display:flex;flex-direction:column;gap:10px}
+.sup-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;transition:.2s var(--ease);color:var(--muted)}
+.sup-btn:hover{border-color:rgba(255,255,255,.28);color:#fff}
+.sup-btn.active{border-color:var(--red);background:var(--panel-2);color:#fff}
+.sup-btn .t{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:"Unbounded";font-weight:700;font-size:12px;background:rgba(228,18,30,.12);border:1px solid rgba(228,18,30,.3);color:var(--red-2)}
+.sup-btn.active .t{background:var(--red);border-color:var(--red);color:#fff}
+.sup-btn .l{font-family:"Manrope";font-weight:600;font-size:14.5px}
+.sup-panel{display:flex;gap:26px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;flex-wrap:wrap}
+.sup-qr{flex:none;width:206px;height:206px;background:#fff;border-radius:14px;display:grid;place-items:center;padding:8px}
+.sup-qr img,.sup-qr canvas{width:100%!important;height:100%!important;display:block}
+.sup-qr .ph{color:#0b0b10;font-family:"Unbounded";font-weight:700;font-size:13px}
+.sup-info{flex:1;min-width:240px}
+.sup-name{font-family:"Unbounded";font-weight:600;font-size:18px;color:#fff;margin-bottom:12px}
+.sup-addr{font-family:"Manrope";font-weight:500;font-size:13.5px;color:var(--silver);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;word-break:break-all;line-height:1.5}
+.sup-actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 12px}
+.sup-hint{font-size:12.5px;color:var(--muted)}
+@media(max-width:860px){.sup-wrap{grid-template-columns:1fr}.sup-methods{flex-direction:row;flex-wrap:wrap}.sup-btn{width:auto;flex:1 1 140px}.sup-panel{justify-content:center}}
+/* cases / для кого */
+.cases-wrap{margin-top:10px}
+.case-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.case-tab{appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--bg-2);color:#e8e8ee;padding:11px 20px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;letter-spacing:.2px;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.case-tab:hover{border-color:rgba(228,18,30,.55)}
+.case-tab.active{background:#e4121e;border-color:#e4121e;color:#fff}
+.case-panel{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2)}
+.case-visual{position:relative;min-height:340px;background:#07070a}
+.case-visual img,.case-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 90% at 50% 18%,rgba(228,18,30,.16),transparent 60%),#0a0a0e}
+.case-ph span{font-size:56px;opacity:.9}
+.case-ph em{font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a8a93}
+.case-body{padding:40px 38px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;justify-content:center}
+.case-ic{font-size:30px;line-height:1}
+.case-body h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0}
+.case-body p{color:#b4b4bd;line-height:1.6;margin:0;max-width:46ch}
+.case-body .btn{margin-top:8px}
+@media(max-width:860px){.case-panel{grid-template-columns:1fr}.case-visual{min-height:230px}.case-body{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/img/logo-cut.png" alt="MOBIDIK">
+      <span><b>MOBIDIK</b><small>PRODUCTION</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about" data-k="nav_about"></a>
+      <a href="#avatar" data-k="nav_avatar"></a>
+      <a href="#work" data-k="nav_work"></a>
+      <a href="#services" data-k="nav_services"></a>
+      <a href="#cases" data-k="nav_cases"></a>
+      <a href="#game" data-k="nav_game"></a>
+      <a href="#contact" data-k="nav_contact"></a>
+      <a href="#support" data-k="nav_support"></a>
+    </nav>
+    <div class="header-right">
+      <div class="lang" id="lang">
+        <button data-lang="uk" class="active">UA</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-bg" src="assets/img/whale-eye.mp4" autoplay loop muted playsinline preload="auto"></video>
+  <div class="hero-bg-shade"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text reveal">
+      <img class="hero-logo a1" src="assets/img/logo-cut.png" alt="MOBIDIK Production">
+      <span class="pill a1" data-k="hero_pill"></span>
+      <h1 class="a2" data-k="hero_h1"></h1>
+      <p class="lead a3" data-k="hero_lead"></p>
+      <div class="hero-cta a4">
+        <a href="#work" class="btn-round" aria-label="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#work" class="text-link" data-k="hero_cta1"></a>
+        <a href="#about" class="text-link" data-k="hero_link"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<!-- SHOWREEL -->
+<section class="pad showreel" id="showreel">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow" data-k="reel_eyebrow"></span>
+      <h2><span data-k="reel_h2"></span><span class="dot">.</span></h2>
+      <p data-k="reel_p"></p>
+    </div>
+    <div class="reel-frame reveal empty" id="reelFrame" data-src="assets/video/showreel.mp4">
+      <video class="reel-vid" poster="assets/img/whale-eye.webp" muted loop playsinline preload="none"></video>
+      <button class="reel-cta" id="reelCta" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <span data-k="reel_sound"></span>
+      </button>
+      <span class="reel-soon" data-k="reel_soon"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal"><img src="assets/img/work-portrait.jpg" alt="MOBIDIK"><div class="frame"></div></div>
+    <div class="about-body reveal">
+      <span class="eyebrow a1" data-k="about_eyebrow"></span>
+      <h2 class="a2" data-k="about_h2"></h2>
+      <p class="a3" data-k="about_p1"></p>
+      <p class="a3" data-k="about_p2"></p>
+      <div class="chips a4">
+        <div class="chip"><b data-k="chip1_b"></b><span data-k="chip1_s"></span></div>
+        <div class="chip"><b data-k="chip2_b"></b><span data-k="chip2_s"></span></div>
+        <div class="chip"><b data-k="chip3_b"></b><span data-k="chip3_s"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVATAR -->
+<section class="pad avatar" id="avatar">
+  <div class="wrap avatar-grid">
+    <div class="avatar-media reveal">
+      <div class="phone">
+        <span class="live" data-k="av_live"></span>
+        <video src="assets/img/evelina.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <div class="looks">
+        <figure><img src="assets/img/evelina-neon.webp" alt="Evelina"></figure>
+        <figure><img src="assets/img/evelina-gothic.png" alt="Evelina"></figure>
+        <figure><img src="assets/img/evelina-clown.jpg" alt="Evelina"></figure>
+        <figure><img src="assets/img/avatar-01.png" alt="Evelina"></figure>
+      </div>
+    </div>
+    <div class="avatar-body reveal">
+      <span class="badge a1" data-k="av_badge"></span>
+      <h2 class="a2" data-k="av_h2"></h2>
+      <p class="a3" data-k="av_p"></p>
+      <ul class="ul a4">
+        <li data-k="av_li1"></li>
+        <li data-k="av_li2"></li>
+        <li data-k="av_li3"></li>
+      </ul>
+      <a href="#contact" class="btn btn-red a5" data-k="av_cta"></a>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="pad" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="work_eyebrow"></span>
+      <h2><span data-k="work_h2"></span><span class="dot">.</span></h2>
+      <p data-k="work_p"></p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="active" data-f="all" data-k="f_all"></button>
+      <button data-f="cinema" data-k="f_cinema"></button>
+      <button data-f="portrait" data-k="f_portrait"></button>
+      <button data-f="concept" data-k="f_concept"></button>
+      <button data-f="ugc" data-k="f_ugc"></button>
+    </div>
+    <!-- Сітка керується списком WORKS у <script> нижче. Щоб додати кадр — один рядок у масив. -->
+    <div class="masonry reveal" id="masonry"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="pad avatar" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="svc_eyebrow"></span>
+      <h2><span data-k="svc_h2"></span><span class="dot">.</span></h2>
+      <p data-k="svc_p"></p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal a1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.2-2h5.6L16 5"/></svg></div><span class="no">01</span><h3 data-k="s1_h"></h3><p data-k="s1_p"></p></div>
+      <div class="svc reveal a2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="14" height="14" rx="2"/><path d="M16.5 10l5-3v10l-5-3z"/></svg></div><span class="no">02</span><h3 data-k="s2_h"></h3><p data-k="s2_p"></p></div>
+      <div class="svc reveal a3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><span class="no">03</span><h3 data-k="s3_h"></h3><p data-k="s3_p"></p></div>
+      <div class="svc reveal a1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l18-7-7 18-2.5-7.5z"/></svg></div><span class="no">04</span><h3 data-k="s4_h"></h3><p data-k="s4_p"></p></div>
+      <div class="svc reveal a2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/><path d="M10 13l4 2.5-4 2.5z" fill="currentColor"/></svg></div><span class="no">05</span><h3 data-k="s5_h"></h3><p data-k="s5_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES / ДЛЯ КОГО -->
+<section class="pad cases" id="cases">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="cs_eyebrow"></span>
+      <h2><span data-k="cs_h2"></span><span class="dot">.</span></h2>
+      <p data-k="cs_p"></p>
+    </div>
+    <div class="cases-wrap reveal">
+      <div class="case-tabs" id="caseTabs"></div>
+      <div class="case-panel">
+        <div class="case-visual" id="caseVisual"></div>
+        <div class="case-body">
+          <span class="case-ic" id="caseIc"></span>
+          <h3 id="caseTitle"></h3>
+          <p id="caseStory"></p>
+          <!-- При запуску: замінити href на посилання ManyChat -->
+          <a class="btn btn-red" id="caseCta" href="https://t.me/mobidik_si" data-k="cs_cta"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="pad" id="game">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="game_eyebrow"></span>
+      <h2><span data-k="game_h2"></span><span class="dot">.</span></h2>
+      <p data-k="game_p"></p>
+    </div>
+    <div class="game-card reveal">
+      <canvas id="gcanvas"></canvas>
+      <div class="hud"><span data-k="game_score"></span> <b id="gScore">0</b> &nbsp;·&nbsp; <span data-k="game_best"></span> <b id="gBest">0</b> &nbsp;·&nbsp; <span data-k="game_level"></span> <b id="gLvl">1</b></div>
+      <button id="gMute" class="gmute" type="button" aria-label="Sound on/off">🔊</button>
+      <div class="g-overlay" id="gStart">
+        <div class="g-inner">
+          <h3 data-k="game_start_t"></h3>
+          <p data-k="game_start_p"></p>
+          <button class="btn btn-red" id="gStartBtn" data-k="game_start_btn"></button>
+        </div>
+      </div>
+      <div class="g-overlay hide" id="gOver">
+        <div class="g-inner">
+          <h3 data-k="game_over_t"></h3>
+          <p><span data-k="game_over_score"></span> <b class="fin" id="gFinal">0</b></p>
+          <button class="btn btn-red" id="gRetry" data-k="game_retry"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <img class="whale2" src="assets/img/logo-cut.png" alt="">
+      <h2 data-k="ct_h2"></h2>
+      <p data-k="ct_p"></p>
+      <div class="contact-links">
+        <!-- ГОЛОВНИЙ CTA: на старті заміни href на лінк свого ManyChat-флоу (напр. https://m.me/... , https://ig.me/... або Telegram-бот t.me/твій_бот). Поки веде на прямий Telegram. -->
+        <a class="btn btn-red" id="ctaChat" data-k="ct_cta" href="https://t.me/mobidik_si" target="_blank" rel="noopener noreferrer"></a>
+        <a class="btn btn-ghost" href="https://t.me/mobidik_si" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="btn btn-ghost" href="https://t.me/life_change_crypt" target="_blank" rel="noopener noreferrer">Crypta — Новини</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/evelina_filantropenko" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@evelina.fil" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn btn-ghost" href="mailto:mobidik.production@gmail.com">Email</a>
+      </div>
+      <div class="contact-meta" data-k="ct_meta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="pad support" id="support">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="sup_eyebrow"></span>
+      <h2><span data-k="sup_h2"></span><span class="dot">.</span></h2>
+      <p data-k="sup_p"></p>
+    </div>
+    <div class="sup-wrap reveal">
+      <div class="sup-methods" id="supMethods"></div>
+      <div class="sup-panel">
+        <div class="sup-qr" id="supQr"></div>
+        <div class="sup-info">
+          <div class="sup-name" id="supName"></div>
+          <div class="sup-addr" id="supAddr"></div>
+          <div class="sup-actions">
+            <button class="btn btn-red" id="supCopy" type="button"></button>
+            <a class="btn btn-ghost" id="supMono" href="https://send.monobank.ua/jar/5LKTgFuR1Z" target="_blank" rel="noopener noreferrer" data-k="sup_mono_cta" hidden></a>
+          </div>
+          <div class="sup-hint" data-k="sup_scan"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><img src="assets/img/logo-cut.png" alt="MOBIDIK"><span><b>MOBIDIK</b><small>PRODUCTION</small></span></a>
+    <div data-k="foot_r"></div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  uk:{
+    nav_about:"Про студію",nav_avatar:"Аватар",nav_work:"Роботи",nav_services:"Послуги",nav_contact:"Контакти",soon:"скоро",
+    nav_cases:"Кейси",cs_eyebrow:"ДЛЯ КОГО",cs_h2:"Оберіть свою історію",cs_p:"Натисни, хто ти — і подивись, що ми зробимо саме для тебе.",cs_cta:"Обговорити проєкт",cs_soon:"Візуал генерується",
+    hero_eyebrow:"AI-креативна студія · Київ",
+    hero_h1:"Створюю візуал,<br>якого ще <span class='accent'>не існувало</span>",
+    hero_lead:"Кінематографічні фотосесії, відео, віртуальні аватари та реклама під ключ. Від ідеї до готового кадру.",
+    hero_cta1:"Дивитись роботи",
+    hero_cap:"кіно-кадр",
+    hero_pill:"AI-креативна студія · Київ",
+    hero_link:"Про студію",
+    sl1_t:"Ретро-нуар",sl1_c:"Кіно",
+    sl2_t:"Темна муза",sl2_c:"UGC-аватар",
+    sl3_t:"Остання пісня",sl3_c:"Концепт",
+    stat1_s:"креатив на ШІ",
+    stat2_b:"Ідея → кадр",stat2_s:"повний цикл",
+    about_eyebrow:"Про студію",
+    about_h2:"Я — <em>AI-креатор.</em>",
+    about_p1:"MOBIDIK Production — це студія, де штучний інтелект стає повноцінним знімальним майданчиком. Я створюю фотосесії, монтую ролики та будую візуальні історії, яких не зняти звичайною камерою.",
+    about_p2:"Окремий напрям — власні віртуальні аватари, що рекламують продукти у форматі UGC, а також фільми й мультики під запит клієнта.",
+    chip1_b:"Фото · Відео",chip1_s:"повний продакшн",
+    chip2_b:"Аватари",chip2_s:"UGC-реклама",
+    chip3_b:"Фільми",chip3_s:"анімація під запит",
+    av_badge:"ШІ-аватар",
+    av_live:"UGC · live",
+    av_h2:"Евеліна — віртуальна амбасадорка твого бренду",
+    av_p:"Віртуальний персонаж, який знімається у рекламі та веде UGC-контент — без знімального дня, моделей і студії. Один аватар — безліч образів, локацій і сценаріїв.",
+    av_li1:"Рекламні кампанії та огляди продуктів",
+    av_li2:"Єдиний стабільний образ у будь-якій локації",
+    av_li3:"Швидкий запуск — без логістики та зйомок",
+    av_cta:"Хочу аватар для бренду",
+    reel_eyebrow:"Шоуріл",reel_h2:"Дивись у русі",
+    reel_p:"Нарізка найсильніших кадрів у русі — кінозйомка та генерація MOBIDIK в одному ролику.",
+    reel_soon:"Завантаження ролика…",reel_sound:"Увімкнути звук",vclip:"кліп",
+    work_eyebrow:"Портфоліо",work_h2:"Роботи",
+    work_p:"Приклади продакшну: кіно-кадри, портрети, концепти та UGC-кампанії. Портфоліо поповнюється новими роботами.",
+    f_all:"Усі",f_cinema:"Кіно",f_portrait:"Портрети",f_concept:"Концепт",f_ugc:"UGC",
+    c_cinema:"Кіно-кадр",c_portrait:"Портрет",c_concept:"Концепт",c_ugc:"UGC-аватар",
+    w_cold:"Холодний кадр",w_emma1:"Евеліна · вулична кампанія",w_chess:"Гамбіт",w_fire:"Остання пісня",
+    w_sugar:"Евеліна · Dia de los Muertos",w_gaze:"Погляд",w_balance:"Рівновага",w_three:"Три стани",
+    w_noir:"Нуар-історія",w_gothic:"Евеліна · готика",
+    svc_eyebrow:"Що я роблю",svc_h2:"Послуги",
+    svc_p:"Повний цикл креативу на штучному інтелекті — від задуму до готового матеріалу.",
+    s1_h:"Фотосесії",s1_p:"Кінематографічні кадри та образи будь-якої складності без реальної зйомки.",
+    s2_h:"Монтаж відео та Reels",s2_p:"Динамічні ролики, кліпи й короткі відео для соцмереж та реклами.",
+    s3_h:"Аватари та UGC",s3_p:"Віртуальні персонажі, що рекламують твій продукт у форматі живого контенту.",
+    s4_h:"Реклама під ключ",s4_p:"Креатив, візуал і відео для кампаній — повний пакет від ідеї до запуску.",
+    s5_h:"Фільми та мультфільми",s5_p:"Короткометражки й анімація за сценарієм клієнта.",
+    ct_h2:"Зробимо щось нереальне?",
+    ct_p:"Напиши мені — обговоримо ідею, формат і терміни, і я прорахую вартість під твій конкретний проєкт.",
+    ct_cta:"Обговорити проєкт",
+    ct_meta:"MOBIDIK Production · Київ, Україна",
+    nav_support:"Підтримати",
+    sup_eyebrow:"Підтримка",
+    sup_h2:"Підтримати автора",
+    sup_p:"Запропонуй роботу або підтримай подальші генерації. Обери спосіб — адреса та QR з’являться поруч.",
+    sup_copy:"Копіювати адресу",
+    sup_copied:"Скопійовано ✓",
+    sup_mono:"Банка Monobank",
+    sup_mono_cta:"Відкрити банку",
+    sup_scan:"Скануй QR або скопіюй адресу",
+    foot_r:"© 2026 MOBIDIK Production · Київ",
+    nav_game:"Гра",
+    game_eyebrow:"Інтерактив",
+    game_h2:"Можемо і гру",
+    game_p:"Так — просто в браузері, без інсталяцій. Маленька гра як доказ, що MOBIDIK робить і інтерактив, і ігри. Проведи кита крізь червоний риф.",
+    game_start_t:"Пірни з MOBIDIK",
+    game_start_p:"Тисни пробіл, клікай або тапай, щоб кит плив угору. Оминай червоний риф.",
+    game_start_btn:"Почати гру",
+    game_score:"Рахунок:",
+    game_best:"Рекорд:",
+    game_over_t:"Виринув!",
+    game_over_score:"Твій рахунок:",
+    game_retry:"Ще раз",
+    game_level:"Рівень:",
+    mq:["Фотосесії","UGC реклама","Reels","Відеомонтаж","Віртуальні аватари","Фільми","Реклама під ключ"]
+  },
+  en:{
+    nav_about:"Studio",nav_avatar:"Avatar",nav_work:"Work",nav_services:"Services",nav_contact:"Contact",soon:"soon",
+    nav_cases:"Cases",cs_eyebrow:"FOR WHOM",cs_h2:"Pick your story",cs_p:"Tap who you are — and see what we'd make for you.",cs_cta:"Let's talk",cs_soon:"Visual coming",
+    hero_eyebrow:"AI Creative Studio · Kyiv",
+    hero_h1:"I create visuals<br>that <span class='accent'>never existed</span>",
+    hero_lead:"Cinematic photoshoots, video, virtual avatars and turnkey ads. From the idea to the final frame.",
+    hero_cta1:"View work",
+    hero_cap:"film frame",
+    hero_pill:"AI Creative Studio · Kyiv",
+    hero_link:"About studio",
+    sl1_t:"Retro Noir",sl1_c:"Cinematic",
+    sl2_t:"Dark Muse",sl2_c:"UGC avatar",
+    sl3_t:"Last Song",sl3_c:"Concept",
+    stat1_s:"AI-driven creative",
+    stat2_b:"Idea → frame",stat2_s:"full cycle",
+    about_eyebrow:"The studio",
+    about_h2:"I'm an <em>AI creator.</em>",
+    about_p1:"MOBIDIK Production is a studio where artificial intelligence becomes a full-scale film set. I create photoshoots, edit videos and build visual stories you simply can't shoot with a normal camera.",
+    about_p2:"A dedicated direction is my own virtual avatars advertising products in UGC format, plus films and animation on a client's request.",
+    chip1_b:"Photo · Video",chip1_s:"full production",
+    chip2_b:"Avatars",chip2_s:"UGC advertising",
+    chip3_b:"Films",chip3_s:"animation on request",
+    av_badge:"AI avatar",
+    av_live:"UGC · live",
+    av_h2:"Evelina — a virtual ambassador for your brand",
+    av_p:"A virtual character that stars in ads and runs UGC content — no shoot day, models or studio needed. One avatar, endless looks, locations and scenarios.",
+    av_li1:"Ad campaigns and product reviews",
+    av_li2:"One consistent face in any location",
+    av_li3:"Fast launch — no logistics, no filming",
+    av_cta:"I want an avatar for my brand",
+    reel_eyebrow:"Showreel",reel_h2:"See it in motion",
+    reel_p:"A cut of the strongest frames in motion — MOBIDIK's cinematic shooting and generation in one reel.",
+    reel_soon:"Loading the reel…",reel_sound:"Turn on sound",vclip:"clip",
+    work_eyebrow:"Portfolio",work_h2:"Work",
+    work_p:"Examples of production: film frames, portraits, concepts and UGC campaigns. The portfolio keeps growing with new work.",
+    f_all:"All",f_cinema:"Cinematic",f_portrait:"Portraits",f_concept:"Concept",f_ugc:"UGC",
+    c_cinema:"Film frame",c_portrait:"Portrait",c_concept:"Concept",c_ugc:"UGC avatar",
+    w_cold:"Cold Frame",w_emma1:"Evelina · street campaign",w_chess:"Gambit",w_fire:"Last Song",
+    w_sugar:"Evelina · Dia de los Muertos",w_gaze:"The Gaze",w_balance:"Balance",w_three:"Three States",
+    w_noir:"Noir Story",w_gothic:"Evelina · gothic",
+    svc_eyebrow:"What I do",svc_h2:"Services",
+    svc_p:"A full creative cycle built on AI — from concept to finished material.",
+    s1_h:"Photoshoots",s1_p:"Cinematic frames and looks of any complexity with no real shoot.",
+    s2_h:"Video & Reels Editing",s2_p:"Dynamic videos, clips and short-form content for social and ads.",
+    s3_h:"Avatars & UGC",s3_p:"Virtual characters advertising your product as native, living content.",
+    s4_h:"Turnkey Advertising",s4_p:"Creative, visuals and video for campaigns — the full package from idea to launch.",
+    s5_h:"Films & Animation",s5_p:"Short films and animation from a client's script.",
+    ct_h2:"Let's make something unreal?",
+    ct_p:"Message me — we'll talk through the idea, format and timeline, and I'll quote the cost for your specific project.",
+    ct_cta:"Start a project",
+    ct_meta:"MOBIDIK Production · Kyiv, Ukraine",
+    nav_support:"Support",
+    sup_eyebrow:"Support",
+    sup_h2:"Support the author",
+    sup_p:"Offer a project or support further generations. Pick a method — the address and QR appear next to it.",
+    sup_copy:"Copy address",
+    sup_copied:"Copied ✓",
+    sup_mono:"Monobank jar",
+    sup_mono_cta:"Open the jar",
+    sup_scan:"Scan the QR or copy the address",
+    foot_r:"© 2026 MOBIDIK Production · Kyiv",
+    nav_game:"Game",
+    game_eyebrow:"Interactive",
+    game_h2:"We make games too",
+    game_p:"Yes — right in the browser, no installs. A tiny game to prove MOBIDIK ships interactive and games too. Guide the whale through the red reef.",
+    game_start_t:"Dive with MOBIDIK",
+    game_start_p:"Press space, click or tap to swim up. Dodge the red reef.",
+    game_start_btn:"Play",
+    game_score:"Score:",
+    game_best:"Best:",
+    game_over_t:"Surfaced!",
+    game_over_score:"Your score:",
+    game_retry:"Retry",
+    game_level:"Level:",
+    mq:["Photoshoots","UGC ads","Reels","Video editing","Virtual avatars","Films","Turnkey ads"]
+  }
+};
+
+function buildMarquee(l){
+  const t=document.getElementById('track'); t.innerHTML='';
+  const items=i18n[l].mq, frag=[];
+  for(let r=0;r<2;r++){ // duplicate for seamless loop
+    items.forEach(w=>{ frag.push('<span>'+w+'</span>'); frag.push('<span class="sep">✦</span>'); });
+  }
+  t.innerHTML=frag.join('');
+}
+let curLang='uk';
+
+/* ===== ПОРТФОЛІО «РОБОТИ» — керується цим списком =====
+   Щоб додати новий кадр: скинь файл у assets/img/ і додай ОДИН рядок нижче.
+   cat: 'cinema' | 'portrait' | 'concept' | 'ugc'   (фільтри на сайті)
+   uk/en — підпис під кадром двома мовами.                                   */
+const WORKS=[
+  // — існуючі —
+  {src:'assets/img/avatar-01.png',      cat:'ugc',     uk:'Евеліна · вулична кампанія', en:'Evelina · street campaign'},
+  {src:'assets/img/work-chess.jpg',     cat:'portrait',uk:'Гамбіт',                     en:'Gambit'},
+  {src:'assets/img/work-portrait.jpg',  cat:'portrait',uk:'Погляд',                     en:'The Gaze'},
+  {src:'assets/img/work-balance.jpg',   cat:'cinema',  uk:'Рівновага',                  en:'Balance'},
+  {src:'assets/img/work-triptych.jpg',  cat:'concept', uk:'Три стани',                  en:'Three States'},
+  {src:'assets/img/work-red-jacket.jpg',cat:'cinema',  uk:'Нуар-історія',               en:'Noir Story'},
+  {src:'assets/img/evelina-gothic.png', cat:'ugc',     uk:'Евеліна · готика',           en:'Evelina · gothic'},
+  // — нова хвиля Евеліни —
+  {src:'assets/img/evelina-cinema-01.webp', cat:'cinema',  uk:'Неоновий дощ',           en:'Neon Rain'},
+  {src:'assets/img/evelina-ugc-01.webp',    cat:'ugc',     uk:'Евеліна · догляд за шкірою',en:'Evelina · skincare'},
+  {src:'assets/img/evelina-concept-01.webp',cat:'concept', uk:'Глибина',                en:'Underwater'},
+  {src:'assets/img/evelina-cinema-02.webp', cat:'cinema',  uk:'Дах на світанні',        en:'Rooftop at Dusk'},
+  {src:'assets/img/evelina-ugc-02.webp',    cat:'ugc',     uk:'Евеліна · огляд гаджета',en:'Evelina · gadget review'},
+  {src:'assets/img/evelina-cinema-03.webp', cat:'cinema',  uk:'Червоний коридор',       en:'Red Corridor'},
+  {src:'assets/img/evelina-ugc-05.webp',    cat:'ugc',     uk:'Евеліна · лайфстайл',    en:'Evelina · lifestyle'},
+  {src:'assets/img/evelina-cinema-04.webp', cat:'cinema',  uk:'Тривожне світло',        en:'Red Alert'},
+  {src:'assets/img/evelina-ugc-04.webp',    cat:'ugc',     uk:'Евеліна · б’юті-кадр',   en:'Evelina · beauty shot'},
+  {src:'assets/img/evelina-ugc-06.webp',    cat:'ugc',     uk:'Евеліна · анбоксинг',    en:'Evelina · unboxing'},
+  {src:'assets/img/evelina-ugc-03.webp',    cat:'ugc',     uk:'Евеліна · тех-огляд',    en:'Evelina · tech review'}
+];
+(function(){
+  const CAT={cinema:'c_cinema',portrait:'c_portrait',concept:'c_concept',ugc:'c_ugc'};
+  const m=document.getElementById('masonry'); if(!m) return;
+  const esc=s=>String(s).replace(/"/g,'&quot;');
+  m.innerHTML=WORKS.map(w=>`<figure data-cat="${w.cat}"><img loading="lazy" src="${esc(w.src)}" alt=""><figcaption><span data-k="${CAT[w.cat]||'c_ugc'}"></span><b class="wt"></b></figcaption></figure>`).join('');
+  window.__worksRefresh=()=>{
+    const figs=m.querySelectorAll('figure');
+    WORKS.forEach((w,i)=>{ const b=figs[i]&&figs[i].querySelector('.wt'); if(b) b.textContent=w[curLang]||w.uk||''; });
+  };
+  __worksRefresh();
+})();
+
+/* ===== «ДЛЯ КОГО» — інтерактивні кейси, керується списком CASES =====
+   Новий кейс = один обʼєкт. img:'' показує плейсхолдер; коли буде візуал,
+   впиши шлях (напр. 'assets/img/case-pair.webp').                          */
+const CASES=[
+  {key:'pair', ic:'🎬', img:'', vid:'assets/img/case-pair.mp4', uk:{tab:'Пара',       h:'Фільм про ваше знайомство', story:'Кінострічка про вашу історію — від першого побачення до весілля. Емоційний ролик, який передивляються роками.'}, en:{tab:'Couple',    h:'A film about how you met', story:'A cinematic story of your relationship — from the first date to the wedding. An emotional reel you rewatch for years.'}},
+  {key:'gift', ic:'🎁', img:'', uk:{tab:'Подарунок',  h:'Мультфільм у подарунок',    story:'Персональна анімація на день народження, річницю чи для дитини. Головний герой — та людина, якій даруєте.'}, en:{tab:'Gift',      h:'A cartoon as a gift',      story:'A personalised animation for a birthday, anniversary or a child. The hero is the very person you are gifting it to.'}},
+  {key:'dev',  ic:'🏗', img:'', uk:{tab:'Забудовник', h:'Відео для забудовника',     story:'Презентація ЖК чи обʼєкта, динаміка будівництва й кінопроліт майбутнього двору — без дрона і знімальної групи.'}, en:{tab:'Developer', h:'Video for developers',     story:'A presentation of your project, construction progress and a cinematic fly-through of the future yard — with no drone or film crew.'}},
+  {key:'realtor', ic:'🏠', img:'', uk:{tab:'Ріелтор', h:'Відео для ріелторів',       story:'Продаючі Reels і тур обʼєктом, що виділяють ваше оголошення серед сотень однакових.'}, en:{tab:'Realtor',   h:'Video for realtors',       story:'Selling Reels and a walkthrough that make your listing stand out among hundreds of identical ones.'}},
+  {key:'biz',  ic:'🛍', img:'', uk:{tab:'Бізнес',     h:'UGC-реклама та промо',      story:'Евеліна або власний аватар показує ваш товар чи послугу у форматі живого контенту для соцмереж.'}, en:{tab:'Business',  h:'UGC ads & promo',          story:'Evelina or your own avatar shows your product or service as authentic social-media content.'}}
+];
+(function(){
+  const tabsEl=document.getElementById('caseTabs');
+  const vis=document.getElementById('caseVisual');
+  const ic=document.getElementById('caseIc');
+  const ttl=document.getElementById('caseTitle');
+  const story=document.getElementById('caseStory');
+  if(!tabsEl) return;
+  let active=0;
+  tabsEl.innerHTML=CASES.map((c,i)=>`<button type="button" class="case-tab" data-i="${i}"></button>`).join('');
+  function paint(){
+    const c=CASES[active], t=c[curLang]||c.uk;
+    [...tabsEl.children].forEach((b,i)=>{ b.textContent=(CASES[i][curLang]||CASES[i].uk).tab; b.classList.toggle('active',i===active); });
+    if(ic) ic.textContent=c.ic;
+    if(ttl) ttl.textContent=t.h;
+    if(story) story.textContent=t.story;
+    if(vis){
+      const soon=(i18n[curLang]&&i18n[curLang].cs_soon)||'';
+      vis.innerHTML = c.vid ? `<video src="${c.vid}" autoplay muted loop playsinline preload="metadata"></video>` : c.img ? `<img loading="lazy" src="${c.img}" alt="">` : `<div class="case-ph"><span>${c.ic}</span><em>${soon}</em></div>`;
+    }
+  }
+  tabsEl.addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(!b) return; active=+b.dataset.i; paint(); });
+  window.__casesRefresh=paint;
+  paint();
+})();
+
+function setLang(l){
+  document.documentElement.lang = l==='uk'?'uk':'en';
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const t=i18n[l][el.dataset.k];
+    if(t!==undefined && !Array.isArray(t)) el.innerHTML=t;
+  });
+  document.querySelectorAll('.soon').forEach(s=>s.setAttribute('data-soon',i18n[l].soon||'soon'));
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  curLang=l; if(window.__paintSlide)window.__paintSlide();
+  buildMarquee(l);
+  if(window.__worksRefresh)window.__worksRefresh();
+  if(window.__casesRefresh)window.__casesRefresh();
+  if(window.__supRefresh)window.__supRefresh();
+  try{localStorage.setItem('mbd_lang',l)}catch(e){}
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let saved='uk'; try{saved=localStorage.getItem('mbd_lang')||'uk'}catch(e){}
+setLang(saved);
+
+// header + progress
+const hdr=document.querySelector('header'), prog=document.getElementById('progress');
+function onScroll(){
+  hdr.classList.toggle('scrolled',scrollY>20);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?(scrollY/h*100):0)+'%';
+}
+addEventListener('scroll',onScroll); onScroll();
+
+// burger
+const burger=document.getElementById('burger');
+burger.addEventListener('click',()=>document.body.classList.toggle('menu-open'));
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+
+// filters
+const mason=document.getElementById('masonry');
+document.querySelectorAll('#filters button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f=btn.dataset.f;
+  mason.querySelectorAll('figure').forEach(fig=>fig.classList.toggle('hide',!(f==='all'||fig.dataset.cat===f)));
+}));
+
+// hero фон — повноекранне око кашалота за текстом: повільне кліпання + м'яке ведення за курсором
+(function(){
+  const bg=document.querySelector('.hero-bg'); if(!bg) return;
+  const RATE=0.5;
+  const go=()=>{ try{bg.playbackRate=RATE;}catch(e){} const p=bg.play&&bg.play(); if(p&&p.catch)p.catch(()=>{}); };
+  bg.addEventListener('loadeddata',()=>{try{bg.playbackRate=RATE;}catch(e){}});
+  bg.addEventListener('canplay',go); go();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduce){ bg.style.transform='scale(1.06)'; return; }
+  let tx=0,ty=0,cx=0,cy=0;
+  addEventListener('pointermove',e=>{ tx=Math.max(-1,Math.min(1,(e.clientX/innerWidth-0.5)*2)); ty=Math.max(-1,Math.min(1,(e.clientY/innerHeight-0.5)*2)); },{passive:true});
+  (function frame(){ cx+=(tx-cx)*0.05; cy+=(ty-cy)*0.05; bg.style.transform='scale(1.08) translate('+(cx*2.4).toFixed(2)+'%,'+(cy*1.9).toFixed(2)+'%)'; requestAnimationFrame(frame); })();
+})();
+
+// hero — живе око кашалота: відео-луп + легке «ведення» за курсором
+(function(){
+  const host=document.getElementById('eye'), vid=host&&host.querySelector('.eye-vid'); if(!vid) return;
+  const RATE=0.5;
+  const play=()=>{ try{vid.playbackRate=RATE;}catch(e){} const p=vid.play&&vid.play(); if(p&&p.catch)p.catch(()=>{}); };
+  vid.addEventListener('loadeddata',()=>{try{vid.playbackRate=RATE;}catch(e){}});
+  vid.addEventListener('canplay',play); play();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduce) return;
+  let tx=0,ty=0,cx=0,cy=0;
+  addEventListener('pointermove',e=>{ const r=host.getBoundingClientRect(); if(!r.width)return;
+    const ex=r.left+r.width/2, ey=r.top+r.height/2;
+    tx=Math.max(-1,Math.min(1,(e.clientX-ex)/(innerWidth*0.5)));
+    ty=Math.max(-1,Math.min(1,(e.clientY-ey)/(innerHeight*0.5))); },{passive:true});
+  (function frame(){ cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08;
+    vid.style.transform='scale(1.08) translate('+(cx*2.4).toFixed(2)+'%,'+(cy*2).toFixed(2)+'%)';
+    requestAnimationFrame(frame); })();
+})();
+
+// showreel — ліниве відео, плавний фолбек, клік = звук
+(function(){
+  const fr=document.getElementById('reelFrame'); if(!fr) return;
+  const vid=fr.querySelector('.reel-vid'), cta=document.getElementById('reelCta'), src=fr.dataset.src; if(!src) return;
+  let loaded=false; const load=()=>{ if(loaded)return; loaded=true; vid.preload='auto'; vid.src=src; try{vid.load();}catch(e){} };
+  vid.addEventListener('loadeddata',()=>{ fr.classList.remove('empty'); fr.classList.add('ready'); const p=vid.play(); if(p&&p.catch)p.catch(()=>{}); });
+  vid.addEventListener('playing',()=>fr.classList.add('playing'));
+  vid.addEventListener('error',()=>{ fr.classList.add('empty'); fr.classList.remove('ready','playing'); });
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ load(); o.disconnect(); } }),{rootMargin:'800px 0px'}).observe(fr);
+  cta&&cta.addEventListener('click',()=>{ if(!loaded){load();return;} vid.muted=!vid.muted; if(!vid.muted){ const p=vid.play&&vid.play(); if(p&&p.catch)p.catch(()=>{}); } });
+})();
+
+// work grid — відео-плитки: пробуємо завантажити при вході в екран,
+// бейдж «кліп» з'являється лише коли реальне відео є; грають при наведенні
+(function(){
+  document.querySelectorAll('.masonry figure.has-vid').forEach(fig=>{
+    const vid=fig.querySelector('.tile-vid'); if(!vid||!vid.dataset.src) return;
+    let ok=false, probed=false;
+    const probe=()=>{ if(probed)return; probed=true; vid.preload='metadata'; vid.src=vid.dataset.src; };
+    vid.addEventListener('loadeddata',()=>{ ok=true; fig.classList.add('vok'); });
+    vid.addEventListener('error',()=>{ ok=false; fig.classList.remove('vok','playing'); });
+    new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ probe(); o.disconnect(); } }),{rootMargin:'200px'}).observe(fig);
+    fig.addEventListener('mouseenter',()=>{ if(!ok)return; const p=vid.play(); if(p&&p.catch)p.catch(()=>{}); fig.classList.add('playing'); });
+    fig.addEventListener('mouseleave',()=>{ fig.classList.remove('playing'); try{vid.pause();}catch(e){} });
+  });
+})();
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+/* MOBIDIK mini-game — "Dive with MOBIDIK" (flappy whale) */
+(function(){
+  const card=document.querySelector('.game-card');
+  const cv=document.getElementById('gcanvas');
+  if(!card||!cv) return;
+  const ctx=cv.getContext('2d');
+  const scoreEl=document.getElementById('gScore'),bestEl=document.getElementById('gBest'),finalEl=document.getElementById('gFinal'),lvlEl=document.getElementById('gLvl');
+  const startOv=document.getElementById('gStart'),overOv=document.getElementById('gOver');
+  let W=0,H=0,dpr=1;
+  function resize(){
+    const r=card.getBoundingClientRect(); if(!r.width) return;
+    W=r.width; H=r.height; dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  new ResizeObserver(resize).observe(card); resize();
+
+  let best=0; try{best=parseInt(localStorage.getItem('mbd_game_best')||'0',10)||0}catch(e){}
+  bestEl.textContent=best;
+
+  const logo=new Image(); let logoOk=false; logo.onload=()=>logoOk=true; logo.src='assets/img/logo.jpg';
+
+  // --- sound (WebAudio, lazy; mute toggle persisted) ---
+  const muteBtn=document.getElementById('gMute');
+  let muted=false; try{muted=localStorage.getItem('mbd_game_mute')==='1'}catch(e){}
+  let actx=null;
+  function setMute(m){muted=m; if(muteBtn){muteBtn.textContent=muted?'🔇':'🔊'; muteBtn.classList.toggle('off',muted);} try{localStorage.setItem('mbd_game_mute',muted?'1':'0')}catch(e){}}
+  setMute(muted);
+  if(muteBtn) muteBtn.addEventListener('pointerdown',e=>{e.stopPropagation(); e.preventDefault(); setMute(!muted);});
+  function ac(){ if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}} if(actx&&actx.state==='suspended')actx.resume(); return actx; }
+  function tone(f,dur,type,vol,to,delay){ if(muted)return; const a=ac(); if(!a)return; const t0=a.currentTime+(delay||0);
+    const o=a.createOscillator(),g=a.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t0);
+    if(to)o.frequency.exponentialRampToValueAtTime(to,t0+dur);
+    g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol||0.16,t0+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0+dur+0.03); }
+  const sfxFlap =()=>tone(240,0.13,'sine',0.13,430);
+  const sfxScore=()=>tone(880,0.09,'triangle',0.12,1240);
+  const sfxLevel=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,0.16,'square',0.12,null,i*0.08));};
+  const sfxOver =()=>tone(420,0.5,'sawtooth',0.18,90);
+
+  const S={state:'ready'};
+  let whale,pipes,bubbles,spouts,score,spawnX,last=0,spoutT=0,flash=0,flashN=0,curLvl=0;
+  const MILE=[25,50,100];
+  function lvl(){return score>=100?3:score>=50?2:score>=25?1:0;}
+  const GAPS=[0.42,0.36,0.31,0.27],SPDS=[0.28,0.36,0.45,0.55],EVS=[0.72,0.64,0.57,0.50];
+  const PW=()=>Math.max(42,W*0.085), GRAV=()=>H*2.9, FLAP=()=>-H*0.82;
+  const GAP=()=>H*GAPS[lvl()], SPEED=()=>Math.max(150,W*SPDS[lvl()]), EVERY=()=>W*EVS[lvl()];
+
+  function newBubble(spread){return{x:Math.random()*W,y:spread?Math.random()*H:H+8,s:1+Math.random()*3,v:18+Math.random()*38};}
+  function reset(){
+    whale={x:W*0.3,y:H*0.45,vy:0,r:Math.max(14,H*0.062),rot:0};
+    pipes=[]; bubbles=[]; spouts=[]; score=0; spawnX=W*0.95; spoutT=0; flash=0; curLvl=0;
+    scoreEl.textContent=0; if(lvlEl)lvlEl.textContent=1;
+    for(let i=0;i<26;i++) bubbles.push(newBubble(true));
+  }
+  function spawn(){const g=GAP(),m=H*0.12,gy=m+Math.random()*(H-2*m-g); pipes.push({x:W+PW(),gy:gy,g:g,passed:false,seed:Math.random()});}
+  function emitSpout(){for(let i=0;i<9;i++)spouts.push({x:whale.x+whale.r*1.1,y:whale.y-whale.r*0.85,vx:15+Math.random()*55,vy:-150-Math.random()*95,t:0,life:0.6+Math.random()*0.55,s:1.3+Math.random()*2.2});}
+  function start(){reset(); S.state='play'; startOv.classList.add('hide'); overOv.classList.add('hide');}
+  function over(){ if(S.state!=='play')return; S.state='over'; sfxOver(); finalEl.textContent=score;
+    if(score>best){best=score; bestEl.textContent=best; try{localStorage.setItem('mbd_game_best',String(best))}catch(e){}}
+    overOv.classList.remove('hide');}
+  function flap(){
+    if(S.state==='ready'){start();return;}
+    if(S.state==='play'){whale.vy=FLAP(); sfxFlap();
+      for(let i=0;i<6;i++)bubbles.push({x:whale.x-whale.r,y:whale.y+(Math.random()*whale.r-whale.r/2),s:1+Math.random()*2.4,v:55+Math.random()*60});}
+  }
+
+  cv.addEventListener('pointerdown',e=>{e.preventDefault(); if(S.state==='over')return; flap();});
+  startOv.addEventListener('pointerdown',e=>{e.preventDefault(); start();});
+  document.getElementById('gRetry').addEventListener('click',e=>{e.stopPropagation(); start();});
+  let visible=false;
+  new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting),{threshold:.25}).observe(card);
+  addEventListener('keydown',e=>{ if((e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')&&visible){e.preventDefault(); if(S.state!=='over')flap();}});
+
+  reset();
+
+  function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function drawWhale(){
+    const r=whale.r; ctx.save(); ctx.translate(whale.x,whale.y); ctx.rotate(whale.rot);
+    // tail flukes
+    ctx.fillStyle='#5d666f';
+    ctx.beginPath(); ctx.moveTo(-1.85*r,0);
+    ctx.quadraticCurveTo(-2.35*r,-0.3*r,-2.95*r,-1.0*r);
+    ctx.quadraticCurveTo(-2.4*r,-0.4*r,-2.0*r,-0.05*r);
+    ctx.quadraticCurveTo(-2.4*r,0.4*r,-2.95*r,1.0*r);
+    ctx.quadraticCurveTo(-2.35*r,0.3*r,-1.85*r,0);
+    ctx.closePath(); ctx.fill();
+    // body + blunt sperm-whale head (facing right)
+    const bgr=ctx.createLinearGradient(0,-1.05*r,0,1.05*r);
+    bgr.addColorStop(0,'#c3cad4'); bgr.addColorStop(.5,'#808a96'); bgr.addColorStop(1,'#434b55');
+    ctx.fillStyle=bgr; ctx.beginPath();
+    ctx.moveTo(1.5*r,-0.92*r);
+    ctx.quadraticCurveTo(0.4*r,-1.04*r,-1.0*r,-0.72*r);
+    ctx.quadraticCurveTo(-1.6*r,-0.52*r,-1.95*r,-0.3*r);
+    ctx.lineTo(-1.9*r,0.32*r);
+    ctx.quadraticCurveTo(-1.55*r,0.6*r,-0.8*r,0.8*r);
+    ctx.quadraticCurveTo(0.2*r,0.98*r,1.0*r,0.74*r);
+    ctx.quadraticCurveTo(1.46*r,0.6*r,1.6*r,0.34*r);
+    ctx.quadraticCurveTo(2.02*r,-0.32*r,1.5*r,-0.92*r);
+    ctx.closePath(); ctx.fill();
+    // pale belly
+    ctx.fillStyle='rgba(222,230,238,.32)'; ctx.beginPath(); ctx.ellipse(0.1*r,0.56*r,1.25*r,0.33*r,0,0,Math.PI*2); ctx.fill();
+    // underslung jaw line
+    ctx.strokeStyle='rgba(38,48,60,.5)'; ctx.lineWidth=Math.max(1,r*0.07); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(1.58*r,0.3*r); ctx.quadraticCurveTo(1.2*r,0.52*r,0.45*r,0.46*r); ctx.stroke();
+    // pectoral flipper
+    ctx.fillStyle='#4e5862'; ctx.beginPath(); ctx.moveTo(0.1*r,0.5*r); ctx.quadraticCurveTo(-0.3*r,1.35*r,0.78*r,1.02*r); ctx.quadraticCurveTo(0.42*r,0.68*r,0.1*r,0.5*r); ctx.closePath(); ctx.fill();
+    // blowhole (front-left of head)
+    ctx.fillStyle='rgba(38,48,60,.5)'; ctx.beginPath(); ctx.ellipse(1.22*r,-0.82*r,r*0.1,r*0.06,-0.3,0,Math.PI*2); ctx.fill();
+    // eye
+    ctx.fillStyle='#11141b'; ctx.beginPath(); ctx.arc(1.02*r,-0.1*r,r*0.14,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(1.07*r,-0.15*r,r*0.05,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function prand(s,i){const v=Math.sin(s*127.1+i*311.7)*43758.5453; return v-Math.floor(v);}
+  function coralFinger(x,w,baseY,tipY,up,seed){
+    const r=w/2;
+    const g=ctx.createLinearGradient(x,0,x+w,0);
+    g.addColorStop(0,'#5e0810'); g.addColorStop(.3,'#cf1420'); g.addColorStop(.52,'#ff4030'); g.addColorStop(.74,'#dc1521'); g.addColorStop(1,'#5e0810');
+    ctx.fillStyle=g; ctx.beginPath();
+    ctx.moveTo(x,baseY); ctx.lineTo(x,tipY);
+    ctx.quadraticCurveTo(x+r,tipY+(up?-1:1)*r*1.15,x+w,tipY);
+    ctx.lineTo(x+w,baseY); ctx.closePath(); ctx.fill();
+    // pores
+    const sb=ctx.shadowBlur; ctx.shadowBlur=0; ctx.fillStyle='rgba(74,4,8,.5)';
+    const lo=Math.min(baseY,tipY)+r, hi=Math.max(baseY,tipY)-r*0.4;
+    for(let k=0;k<3;k++){const py=lo+(hi-lo)*prand(seed,k*3+1), px=x+w*(0.3+0.4*prand(seed,k*3+2));
+      ctx.beginPath(); ctx.ellipse(px,py,w*0.08,w*0.13,0,0,Math.PI*2); ctx.fill();}
+    ctx.shadowBlur=sb;
+  }
+  function coralClump(x0,pw,baseY,tipY,seed){
+    const n=4, up=tipY<baseY, span=baseY-tipY, mid=(n-1)/2;
+    for(let i=0;i<n;i++){
+      const w=pw*(0.26+0.12*prand(seed,i*2));
+      const fx=x0+((i+0.5)/n)*pw-w/2+(prand(seed,i*2+1)-0.5)*pw*0.12;
+      const shorten=Math.abs(i-mid)/(mid+0.6)*0.22+0.04*prand(seed,i+5);
+      coralFinger(fx,w,baseY,tipY+span*shorten,up,seed+i);
+    }
+  }
+  function drawPipe(p){
+    const pw=PW(),topH=p.gy,botY=p.gy+p.g,sd=p.seed||0;
+    ctx.save(); ctx.shadowColor='rgba(226,20,29,.5)'; ctx.shadowBlur=14;
+    coralClump(p.x,pw,0,topH,sd);        // top coral, tips point down to the gap
+    coralClump(p.x,pw,H,botY,sd+0.37);   // bottom coral, grows up from the floor
+    ctx.restore();
+  }
+  function frame(ts){
+    let dt=(ts-last)/1000; last=ts; if(!isFinite(dt)||dt>0.05)dt=0.016;
+    if(W){
+      const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0b2030'); bg.addColorStop(.55,'#07111b'); bg.addColorStop(1,'#04070b');
+      ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+      ctx.save(); ctx.globalAlpha=.05; ctx.fillStyle='#bfe0ff';
+      for(let i=0;i<3;i++){const x=W*(0.18+i*0.32); ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+70,0); ctx.lineTo(x+180,H); ctx.lineTo(x+110,H); ctx.closePath(); ctx.fill();}
+      ctx.restore();
+      // brand watermark (screen blend drops the dark navy, keeps silver)
+      if(logoOk){ const lw=Math.min(W*0.5,520), lh=lw*(logo.height/logo.width), lx=(W-lw)/2, ly=(H-lh)/2-H*0.06;
+        ctx.save(); ctx.globalCompositeOperation='screen'; ctx.globalAlpha=.32; ctx.drawImage(logo,lx,ly,lw,lh); ctx.restore();
+        ctx.save(); ctx.globalAlpha=.2; ctx.fillStyle='#cfe0f2'; ctx.textAlign='center';
+        ctx.font='700 '+Math.round(Math.min(W*0.045,24))+'px Unbounded,sans-serif';
+        ctx.fillText('MOBIDIK PRODUCTION', W/2, ly+lh+Math.min(W*0.05,28)); ctx.restore(); }
+      ctx.fillStyle='rgba(180,220,255,.22)';
+      for(const b of bubbles){b.y-=b.v*dt; if(b.y<-10){b.x=Math.random()*W;b.y=H+10;} ctx.beginPath(); ctx.arc(b.x,b.y,b.s,0,Math.PI*2); ctx.fill();}
+      if(S.state==='play'){
+        whale.vy+=GRAV()*dt; whale.y+=whale.vy*dt;
+        whale.rot=Math.max(-0.5,Math.min(0.95,whale.vy/(H*1.3)));
+        if(whale.y<whale.r){whale.y=whale.r; whale.vy=0;}
+        if(whale.y>H-whale.r){whale.y=H-whale.r; over();}
+        spawnX-=SPEED()*dt; if(spawnX<=0){spawn(); spawnX=EVERY();}
+        const pw=PW();
+        for(const p of pipes){ p.x-=SPEED()*dt;
+          if(!p.passed&&p.x+pw<whale.x){p.passed=true; score++; scoreEl.textContent=score;
+            const nl=lvl(); if(nl>curLvl){curLvl=nl; flash=1.5; flashN=MILE[nl-1]; if(lvlEl)lvlEl.textContent=nl+1; sfxLevel();} else sfxScore();}
+          if(whale.x+whale.r>p.x && whale.x-whale.r<p.x+pw && (whale.y-whale.r<p.gy || whale.y+whale.r>p.gy+p.g)) over();
+        }
+        pipes=pipes.filter(p=>p.x+PW()>-20);
+        spoutT-=dt; if(spoutT<=0){spoutT=1.5+Math.random()*0.7; emitSpout();}
+      }
+      for(const p of pipes) drawPipe(p);
+      drawWhale();
+      // spout droplets on top
+      ctx.fillStyle='rgba(205,235,255,.8)';
+      for(const sp of spouts){ sp.t+=dt; sp.vy+=240*dt; sp.x+=sp.vx*dt; sp.y+=sp.vy*dt;
+        ctx.globalAlpha=Math.max(0,1-sp.t/sp.life); ctx.beginPath(); ctx.arc(sp.x,sp.y,sp.s,0,Math.PI*2); ctx.fill(); }
+      ctx.globalAlpha=1; spouts=spouts.filter(sp=>sp.t<sp.life);
+      // level-up flash
+      if(flash>0){ flash-=dt; ctx.save(); ctx.globalAlpha=Math.max(0,Math.min(1,flash/0.5)); ctx.textAlign='center';
+        ctx.fillStyle='#ff2d3a'; ctx.font='800 '+Math.round(H*0.17)+'px Unbounded,sans-serif'; ctx.fillText(flashN,W/2,H*0.44);
+        ctx.fillStyle='#fff'; ctx.font='700 '+Math.round(H*0.05)+'px Unbounded,sans-serif';
+        ctx.fillText((document.documentElement.lang==='en'?'LEVEL ':'РІВЕНЬ ')+(curLvl+1),W/2,H*0.55); ctx.restore(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<!-- QR generator (qrcodejs) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* MOBIDIK — Support the author: method picker + QR + copy */
+(function(){
+  const wrap=document.getElementById('supMethods'); if(!wrap) return;
+  const qrBox=document.getElementById('supQr'), nameEl=document.getElementById('supName'),
+        addrEl=document.getElementById('supAddr'), copyBtn=document.getElementById('supCopy'),
+        monoBtn=document.getElementById('supMono');
+  const methods=[
+    {id:'btc', name:'Bitcoin (BTC)', tick:'₿', addr:'bc1qatyhl2ajh739ecldlhxm0zf8reqf0306sy9mma', type:'addr'},
+    {id:'eth', name:'Ethereum (ETH)', tick:'Ξ', addr:'0x31D256891Aee72bBe85C2f2D7e486c76C11C5332', type:'addr'},
+    {id:'bnb', name:'BNB (BSC)', tick:'BNB', addr:'0x31D256891Aee72bBe85C2f2D7e486c76C11C5332', type:'addr'},
+    {id:'sol', name:'Solana (SOL)', tick:'SOL', addr:'3vWhJANrPjWBa9HiZXYieN8RebUvvXmMzJJCvb2QZjcu', type:'addr'},
+    {id:'mono', name:'Monobank', tick:'◉', addr:'https://send.monobank.ua/jar/5LKTgFuR1Z', type:'link'}
+  ];
+  const L=k=>{ try{ return (i18n[curLang]&&i18n[curLang][k]) || (i18n.uk&&i18n.uk[k]) || ''; }catch(e){ return ''; } };
+  const label=m=>m.id==='mono'?(L('sup_mono')||m.name):m.name;
+  let cur=methods[0];
+  methods.forEach(m=>{
+    const b=document.createElement('button'); b.type='button'; b.className='sup-btn'; b.dataset.id=m.id;
+    b.innerHTML='<span class="t">'+m.tick+'</span><span class="l">'+label(m)+'</span>';
+    b.addEventListener('click',()=>select(m)); wrap.appendChild(b);
+  });
+  function makeQR(text){
+    qrBox.innerHTML='';
+    if(typeof QRCode==='undefined'){ const d=document.createElement('div'); d.className='ph'; d.textContent='QR'; qrBox.appendChild(d); return; }
+    try{ new QRCode(qrBox,{text:text,width:190,height:190,colorDark:'#0b0b10',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M}); }
+    catch(e){ const d=document.createElement('div'); d.className='ph'; d.textContent='QR'; qrBox.appendChild(d); }
+  }
+  function select(m){
+    cur=m;
+    document.querySelectorAll('.sup-btn').forEach(x=>x.classList.toggle('active',x.dataset.id===m.id));
+    nameEl.textContent=label(m); addrEl.textContent=m.addr; makeQR(m.addr);
+    if(m.type==='link'){ monoBtn.hidden=false; monoBtn.href=m.addr; } else { monoBtn.hidden=true; }
+    copyBtn.textContent=L('sup_copy')||'Copy';
+  }
+  copyBtn.addEventListener('click',async()=>{
+    let ok=false;
+    try{ await navigator.clipboard.writeText(cur.addr); ok=true; }
+    catch(e){ try{ const r=document.createRange(); r.selectNode(addrEl); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ok=document.execCommand('copy'); s.removeAllRanges(); }catch(_){ } }
+    copyBtn.textContent=(ok?L('sup_copied'):L('sup_copy'))||'Copied';
+    setTimeout(()=>{ copyBtn.textContent=L('sup_copy')||'Copy'; },1600);
+  });
+  window.__supRefresh=()=>{
+    document.querySelectorAll('.sup-btn').forEach(b=>{ const m=methods.find(x=>x.id===b.dataset.id); if(m){ const l=b.querySelector('.l'); if(l) l.textContent=label(m);} });
+    if(cur) nameEl.textContent=label(cur);
+    copyBtn.textContent=L('sup_copy')||'Copy';
+  };
+  select(methods[0]);
+})();
+</script>
+</body>
+</html>
