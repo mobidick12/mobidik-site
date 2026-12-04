@@ -342,6 +342,22 @@ footer{border-top:1px solid var(--line);padding:40px 0}
 .case-body p{color:#b4b4bd;line-height:1.6;margin:0;max-width:46ch}
 .case-body .btn{margin-top:8px}
 @media(max-width:860px){.case-panel{grid-template-columns:1fr}.case-visual{min-height:230px}.case-body{padding:28px 22px}}
+/* соцмережі Евеліни */
+.ev-soc{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.ev-soc>span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8a8a93}
+.ev-soc a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#e8e8ee;transition:all .25s var(--ease)}
+.ev-soc a:hover{background:#e4121e;border-color:#e4121e;color:#fff;transform:translateY(-2px)}
+.ev-soc a svg{width:20px;height:20px}
+/* секція Ефір / Twitch */
+.live-wrap{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-top:8px}
+.live-player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.live-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.live-chat{min-height:420px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0a0a0e}
+.live-chat iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+.live-cta{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.live-cta p{color:#b4b4bd;max-width:620px;margin:0 auto}
+.live-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media(max-width:900px){.live-wrap{grid-template-columns:1fr}.live-chat{min-height:380px}}
 </style>
 </head>
 <body>
@@ -360,6 +376,7 @@ footer{border-top:1px solid var(--line);padding:40px 0}
       <a href="#services" data-k="nav_services"></a>
       <a href="#cases" data-k="nav_cases"></a>
       <a href="#game" data-k="nav_game"></a>
+      <a href="#live" data-k="nav_live"></a>
       <a href="#contact" data-k="nav_contact"></a>
       <a href="#support" data-k="nav_support"></a>
     </nav>
@@ -384,6 +401,7 @@ footer{border-top:1px solid var(--line);padding:40px 0}
       <h1 class="a2" data-k="hero_h1"></h1>
       <p class="lead a3" data-k="hero_lead"></p>
       <div class="hero-cta a4">
+        <a href="#contact" class="btn btn-red" data-k="hero_contact"></a>
         <a href="#work" class="btn-round" aria-label="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#work" class="text-link" data-k="hero_cta1"></a>
         <a href="#about" class="text-link" data-k="hero_link"></a>
@@ -457,6 +475,11 @@ footer{border-top:1px solid var(--line);padding:40px 0}
         <li data-k="av_li3"></li>
       </ul>
       <a href="#contact" class="btn btn-red a5" data-k="av_cta"></a>
+      <div class="ev-soc a5">
+        <span data-k="av_soc"></span>
+        <a href="https://www.instagram.com/evelina_filantropenko" target="_blank" rel="noopener noreferrer" aria-label="Instagram Evelina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.tiktok.com/@evelina.fil" target="_blank" rel="noopener noreferrer" aria-label="TikTok Evelina"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9v2.6c-1.2.1-2.4-.2-3.5-.8v5.9c0 3.3-2.6 5.4-5.4 5.4-2.9 0-5.1-2.3-5.1-5.1 0-3 2.5-5.2 5.6-4.9v2.7c-.4-.1-.9-.2-1.3-.1-1.3.1-2.2 1.1-2.1 2.4.1 1.3 1.1 2.2 2.4 2.1 1.3 0 2.2-1 2.2-2.4V3h3.2z"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -553,6 +576,32 @@ footer{border-top:1px solid var(--line);padding:40px 0}
   </div>
 </section>
 
+<!-- LIVE / ЕФІР -->
+<section class="pad live" id="live">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-k="lv_eyebrow"></span>
+      <h2><span data-k="lv_h2"></span><span class="dot">.</span></h2>
+      <p data-k="lv_p"></p>
+    </div>
+    <div class="live-wrap reveal">
+      <div class="live-player">
+        <iframe src="https://player.twitch.tv/?channel=m0b1d1k&parent=mobidick12.github.io&parent=localhost&muted=true" allowfullscreen title="Twitch — MOBIDIK"></iframe>
+      </div>
+      <div class="live-chat">
+        <iframe src="https://www.twitch.tv/embed/m0b1d1k/chat?parent=mobidick12.github.io&parent=localhost&darkpopout" title="Twitch chat"></iframe>
+      </div>
+    </div>
+    <div class="live-cta reveal">
+      <p data-k="lv_note"></p>
+      <div class="live-btns">
+        <a class="btn btn-red" href="#contact" data-k="lv_cta"></a>
+        <a class="btn btn-ghost" href="https://www.twitch.tv/m0b1d1k" target="_blank" rel="noopener noreferrer">Twitch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="pad contact" id="contact">
   <div class="wrap">
@@ -565,8 +614,9 @@ footer{border-top:1px solid var(--line);padding:40px 0}
         <a class="btn btn-red" id="ctaChat" data-k="ct_cta" href="https://t.me/mobidik_si" target="_blank" rel="noopener noreferrer"></a>
         <a class="btn btn-ghost" href="https://t.me/mobidik_si" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a class="btn btn-ghost" href="https://t.me/life_change_crypt" target="_blank" rel="noopener noreferrer">Crypta — Новини</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/evelina_filantropenko" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="btn btn-ghost" href="https://www.tiktok.com/@evelina.fil" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/mobidik_si_production" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@mobidik_production" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn btn-ghost" href="https://www.twitch.tv/m0b1d1k" target="_blank" rel="noopener noreferrer">Twitch</a>
         <a class="btn btn-ghost" href="mailto:mobidik.production@gmail.com">Email</a>
       </div>
       <div class="contact-meta" data-k="ct_meta"></div>
@@ -612,6 +662,7 @@ const i18n = {
   uk:{
     nav_about:"Про студію",nav_avatar:"Аватар",nav_work:"Роботи",nav_services:"Послуги",nav_contact:"Контакти",soon:"скоро",
     nav_cases:"Кейси",cs_eyebrow:"ДЛЯ КОГО",cs_h2:"Оберіть свою історію",cs_p:"Натисни, хто ти — і подивись, що ми зробимо саме для тебе.",cs_cta:"Обговорити проєкт",cs_soon:"Візуал генерується",
+    nav_live:"Ефір",lv_eyebrow:"НАЖИВО",lv_h2:"Ефір",lv_p:"Підключайся до прямих трансляцій — дивись, як створюється контент наживо, і спілкуйся зі мною в реальному часі.",lv_note:"Не потрапив на ефір? Напиши — відповім особисто й підкажу по твоєму проєкту.",lv_cta:"Написати зараз",
     hero_eyebrow:"AI-креативна студія · Київ",
     hero_h1:"Створюю візуал,<br>якого ще <span class='accent'>не існувало</span>",
     hero_lead:"Кінематографічні фотосесії, відео, віртуальні аватари та реклама під ключ. Від ідеї до готового кадру.",
@@ -619,6 +670,7 @@ const i18n = {
     hero_cap:"кіно-кадр",
     hero_pill:"AI-креативна студія · Київ",
     hero_link:"Про студію",
+    hero_contact:"Зв'язатися",
     sl1_t:"Ретро-нуар",sl1_c:"Кіно",
     sl2_t:"Темна муза",sl2_c:"UGC-аватар",
     sl3_t:"Остання пісня",sl3_c:"Концепт",
@@ -639,6 +691,7 @@ const i18n = {
     av_li2:"Єдиний стабільний образ у будь-якій локації",
     av_li3:"Швидкий запуск — без логістики та зйомок",
     av_cta:"Хочу аватар для бренду",
+    av_soc:"Стежити за Евеліною:",
     reel_eyebrow:"Шоуріл",reel_h2:"Дивись у русі",
     reel_p:"Нарізка найсильніших кадрів у русі — кінозйомка та генерація MOBIDIK в одному ролику.",
     reel_soon:"Завантаження ролика…",reel_sound:"Увімкнути звук",vclip:"кліп",
@@ -688,6 +741,7 @@ const i18n = {
   en:{
     nav_about:"Studio",nav_avatar:"Avatar",nav_work:"Work",nav_services:"Services",nav_contact:"Contact",soon:"soon",
     nav_cases:"Cases",cs_eyebrow:"FOR WHOM",cs_h2:"Pick your story",cs_p:"Tap who you are — and see what we'd make for you.",cs_cta:"Let's talk",cs_soon:"Visual coming",
+    nav_live:"Live",lv_eyebrow:"LIVE",lv_h2:"Live stream",lv_p:"Join the live streams — watch content being made in real time and chat with me directly.",lv_note:"Missed the stream? Drop a message — I'll reply personally and help with your project.",lv_cta:"Message now",
     hero_eyebrow:"AI Creative Studio · Kyiv",
     hero_h1:"I create visuals<br>that <span class='accent'>never existed</span>",
     hero_lead:"Cinematic photoshoots, video, virtual avatars and turnkey ads. From the idea to the final frame.",
@@ -695,6 +749,7 @@ const i18n = {
     hero_cap:"film frame",
     hero_pill:"AI Creative Studio · Kyiv",
     hero_link:"About studio",
+    hero_contact:"Get in touch",
     sl1_t:"Retro Noir",sl1_c:"Cinematic",
     sl2_t:"Dark Muse",sl2_c:"UGC avatar",
     sl3_t:"Last Song",sl3_c:"Concept",
@@ -715,6 +770,7 @@ const i18n = {
     av_li2:"One consistent face in any location",
     av_li3:"Fast launch — no logistics, no filming",
     av_cta:"I want an avatar for my brand",
+    av_soc:"Follow Evelina:",
     reel_eyebrow:"Showreel",reel_h2:"See it in motion",
     reel_p:"A cut of the strongest frames in motion — MOBIDIK's cinematic shooting and generation in one reel.",
     reel_soon:"Loading the reel…",reel_sound:"Turn on sound",vclip:"clip",
