@@ -218,6 +218,8 @@ body.menu-open .burger span:nth-child(3){top:20px;transform:rotate(-45deg)}
 .masonry figure:hover img{transform:scale(1.06)}
 .masonry video{width:100%;height:auto;display:block;transition:transform .7s var(--ease)}
 .masonry figure:hover video{transform:scale(1.06)}
+.masonry .tile-sound{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(9,9,11,.62);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:.2s}
+.masonry .tile-sound:hover{background:rgba(9,9,11,.85)}
 .masonry figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(9,9,11,.92));transform:translateY(8px);opacity:0;transition:.35s var(--ease)}
 .masonry figure:hover figcaption{transform:none;opacity:1}
 .masonry figcaption b{display:block;font-family:"Unbounded";font-weight:600;font-size:15px;color:#fff}
@@ -867,6 +869,7 @@ let curLang='uk';
 const WORKS=[
   // — існуючі —
   {src:'assets/img/avatar-01.png',      cat:'ugc',     uk:'Евеліна · вулична кампанія', en:'Evelina · street campaign'},
+  {vid:'assets/video/evelina-ugc-cosmetics.mp4', cat:'ugc', uk:'Евеліна · реклама косметики', en:'Evelina · cosmetics ad'},
   {src:'assets/img/work-chess.jpg',     cat:'portrait',uk:'Гамбіт',                     en:'Gambit'},
   {src:'assets/img/work-portrait.jpg',  cat:'portrait',uk:'Погляд',                     en:'The Gaze'},
   {src:'assets/img/work-balance.jpg',   cat:'cinema',  uk:'Рівновага',                  en:'Balance'},
@@ -893,7 +896,7 @@ const WORKS=[
   const esc=s=>String(s).replace(/"/g,'&quot;');
   m.innerHTML=WORKS.map(w=>{
     const cap=`<figcaption><span data-k="${CAT[w.cat]||'c_ugc'}"></span><b class="wt"></b></figcaption>`;
-    const media=w.vid?`<video class="tile-auto" autoplay muted loop playsinline preload="metadata" src="${esc(w.vid)}"></video>`:`<img loading="lazy" src="${esc(w.src)}" alt="">`;
+    const media=w.vid?`<video class="tile-auto" autoplay muted loop playsinline preload="metadata" src="${esc(w.vid)}"></video><button class="tile-sound" type="button" aria-label="Увімкнути звук">🔊</button>`:`<img loading="lazy" src="${esc(w.src)}" alt="">`;
     return `<figure data-cat="${w.cat}">${media}${cap}</figure>`;
   }).join('');
   window.__worksRefresh=()=>{
@@ -901,6 +904,18 @@ const WORKS=[
     WORKS.forEach((w,i)=>{ const b=figs[i]&&figs[i].querySelector('.wt'); if(b) b.textContent=w[curLang]||w.uk||''; });
   };
   __worksRefresh();
+  // клік по 🔊 — увімкнути/вимкнути звук відео-плитки (решту глушимо)
+  m.querySelectorAll('.tile-sound').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const v=btn.previousElementSibling; if(!v||v.tagName!=='VIDEO')return;
+      if(v.muted){
+        m.querySelectorAll('.tile-auto').forEach(o=>{if(o!==v)o.muted=true;});
+        m.querySelectorAll('.tile-sound').forEach(b=>{if(b!==btn)b.textContent='🔊';});
+        v.muted=false; try{v.currentTime=0;}catch(_){ } const p=v.play(); if(p&&p.catch)p.catch(()=>{}); btn.textContent='🔈';
+      }else{ v.muted=true; btn.textContent='🔊'; }
+    });
+  });
 })();
 
 /* ===== «ДЛЯ КОГО» — інтерактивні кейси, керується списком CASES =====
