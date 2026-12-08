@@ -368,6 +368,9 @@ footer{border-top:1px solid var(--line);padding:40px 0}
 .ev-soc a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#e8e8ee;transition:all .25s var(--ease)}
 .ev-soc a:hover{background:#e4121e;border-color:#e4121e;color:#fff;transform:translateY(-2px)}
 .ev-soc a svg{width:20px;height:20px}
+.ev-video{margin:26px 0 0}
+.ev-video-label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8a8a93;margin-bottom:10px}
+.ev-video video{display:block;width:auto;max-width:100%;max-height:560px;border-radius:16px;border:1px solid var(--line);background:#000}
 /* секція Ефір / Twitch */
 .live-wrap{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-top:8px}
 .live-player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -494,6 +497,12 @@ footer{border-top:1px solid var(--line);padding:40px 0}
         <li data-k="av_li2"></li>
         <li data-k="av_li3"></li>
       </ul>
+      <div class="ev-video a5">
+        <span class="ev-video-label" data-k="av_video"></span>
+        <video controls preload="none" playsinline poster="assets/img/avatar-01.png">
+          <source src="assets/video/evelina-intro.mp4" type="video/mp4">
+        </video>
+      </div>
       <a href="#contact" class="btn btn-red a5" data-k="av_cta"></a>
       <div class="ev-soc a5">
         <span data-k="av_soc"></span>
@@ -712,6 +721,7 @@ const i18n = {
     av_li3:"Швидкий запуск — без логістики та зйомок",
     av_cta:"Хочу аватар для бренду",
     av_soc:"Стежити за Евеліною:",
+    av_video:"Познайомся з Евеліною:",
     reel_eyebrow:"Шоуріл",reel_h2:"Дивись у русі",
     reel_p:"Нарізка найсильніших кадрів у русі — кінозйомка та генерація MOBIDIK в одному ролику.",
     reel_soon:"Завантаження ролика…",reel_sound:"Увімкнути звук",vclip:"кліп",
@@ -791,6 +801,7 @@ const i18n = {
     av_li3:"Fast launch — no logistics, no filming",
     av_cta:"I want an avatar for my brand",
     av_soc:"Follow Evelina:",
+    av_video:"Meet Evelina:",
     reel_eyebrow:"Showreel",reel_h2:"See it in motion",
     reel_p:"A cut of the strongest frames in motion — MOBIDIK's cinematic shooting and generation in one reel.",
     reel_soon:"Loading the reel…",reel_sound:"Turn on sound",vclip:"clip",
